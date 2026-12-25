@@ -18,7 +18,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,pre,dl,dd,ol,ul{margin:0}
 h1,h2,h3{line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(36px,4.4vw,52px);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(30px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
 h3{font-size:22px;font-weight:700}
 a{color:inherit;text-underline-offset:3px}
@@ -39,7 +39,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 nav a:hover{text-decoration:underline}
 nav .brand{gap:12px;margin-right:auto;font:800 24px "JetBrains Mono",monospace}
 .hero header{padding-inline:max(5vw,16px)}
-.pitch{max-width:560px;padding-block:clamp(36px,6vw,84px) 330px}
+.pitch{max-width:min(560px,50vw);padding-block:clamp(36px,6vw,84px) 330px}
 .pitch p{margin-block:20px 28px;font-size:20px;line-height:1.45;color:#d9ecee}
 .pitch small{display:block;margin-top:14px;font-size:15px;color:#b9d8dc}
 
@@ -90,7 +90,7 @@ footer p{max-width:80ch}
 @media(max-width:860px){
   .get,.two,.split{grid-template-columns:minmax(0,1fr)}
   .hero>svg{top:auto;height:420px}
-  .pitch{padding-block:28px 400px}
+  .pitch{max-width:560px;padding-block:28px 400px}
   .dash figure{transform:translateY(-60px);margin-bottom:-60px}
   .shot img{width:auto;max-width:none;height:400px}
 }
