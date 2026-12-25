@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAMP: River And Marsh Poller</title>
-<meta name="description" content="Live river, marsh and rain levels around Barcombe and Ringmer, in your terminal. Free downloads for macOS, Windows and Linux.">
+<meta name="description" content="Live river, marsh and rain levels around Barcombe and Ringmer. A free desktop app for Windows and macOS, and a terminal version that also runs on Linux.">
 <meta name="theme-color" content="#0d3542">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -43,11 +43,21 @@ nav .brand{gap:12px;margin-right:auto;font:800 24px "JetBrains Mono",monospace}
 .pitch small{display:block;margin-top:14px;font-size:15px;color:#b9d8dc}
 
 .dash{background:var(--water);padding-top:0;position:relative;margin-top:-1px}
+figure{margin:0}
+figcaption{margin-top:18px;max-width:70ch;font-size:16px}
+.shot{overflow-x:auto;border-radius:10px;background:var(--night)}
+.shot img{width:100%;height:auto}
 .dash figure{margin:0 auto;max-width:1060px;transform:translateY(-120px);margin-bottom:-120px}
-.dash .shot{overflow-x:auto;border-radius:10px;background:var(--night);box-shadow:0 18px 0 -6px #1d7f90}
-.dash img{width:100%;height:auto}
+.dash .shot{box-shadow:0 18px 0 -6px #1d7f90}
 .dash figcaption{margin-top:30px;max-width:70ch;color:#062833}
 
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.split .os{margin-block:28px}
+.split img{height:auto;border-radius:10px;box-shadow:0 0 0 1px #d8d2bf,0 14px 0 -4px var(--shallow)}
+.split figcaption{margin-top:28px}
+.term{background:#e3f3f4}
+.lead{margin-block:16px 32px;max-width:62ch;font-size:19px}
+.term .copy:hover{background:#fff}
 .get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
 .os{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .os p{font-size:16px}
@@ -77,11 +87,11 @@ footer{background:var(--night);color:#c9e0e3;font-size:16px}
 footer .in{display:grid;gap:12px}
 footer p{max-width:80ch}
 @media(max-width:860px){
-  .get,.two{grid-template-columns:minmax(0,1fr)}
+  .get,.two,.split{grid-template-columns:minmax(0,1fr)}
   .hero>svg{top:auto;height:420px}
   .pitch{padding-block:28px 400px}
   .dash figure{transform:translateY(-60px);margin-bottom:-60px}
-  .dash img{width:auto;max-width:none;height:400px}
+  .shot img{width:auto;max-width:none;height:400px}
 }
 @media(max-width:600px){
   .use dl{grid-template-columns:minmax(0,1fr)}
@@ -129,15 +139,15 @@ footer p{max-width:80ch}
     <nav aria-label="Main">
       <a class="brand" href="#top"><img src="icon.svg" alt="" width="44" height="44">RAMP</a>
       <a class="keep" href="#download">Download</a>
-      <a href="#commands">Commands</a>
+      <a href="#terminal">Terminal</a>
       <a href="#gauges">Gauges</a>
       <a href="#alerts">Alerts</a>
     </nav>
     <div class="pitch" id="top">
-      <h1>River and marsh levels, live in your terminal</h1>
+      <h1>River and marsh levels, live on your desktop</h1>
       <p>RAMP is the River And Marsh Poller. It checks ten gauges around Barcombe and Ringmer every 15 minutes, keeps the history, and tells you when the water is rising.</p>
       <a class="btn" href="#download">Download the latest build</a>
-      <small>macOS, Windows and Linux. No account or API key.</small>
+      <small>An app for Windows and macOS, and a terminal version that also runs on Linux. No account or API key.</small>
     </div>
   </div></header>
 </div>
@@ -145,15 +155,43 @@ footer p{max-width:80ch}
 <main>
 <section class="band dash">
   <figure>
-    <div class="shot" tabindex="0" role="region" aria-label="Dashboard screenshot">
-      <img src="dashboard.png" width="1952" height="1152" alt="The RAMP dashboard: a card for each gauge with its latest level and trend, a chart of Lewes and Barcombe over 24 hours, and a rainfall strip.">
+    <div class="shot" tabindex="0" role="region" aria-label="Screenshot of the desktop app">
+      <img src="app-marsh.png" width="2240" height="1480" alt="The RAMP desktop app. A list of gauges with their latest levels runs down the left. The main panel charts a week at Beddingham marsh against its normal range and watch level, with rainfall bars beneath.">
     </div>
-    <figcaption>The dashboard on Christmas Day 2026. The yellow line is the tide at Lewes, and the blue line is the river at Barcombe. Both are drawn as a percentage of each gauge’s normal range.</figcaption>
+    <figcaption>A wet week at Beddingham marsh, up to Christmas Day 2026. The pumps pull the level down again and again after the rain.</figcaption>
   </figure>
 </section>
 
-<section class="band" id="download"><div class="in">
-  <h2>Download it and take a first reading</h2>
+<section class="band" id="download"><div class="in split">
+  <div>
+    <h2>Get the desktop app</h2>
+    <div class="os">
+      <h3>Windows</h3>
+      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-windows-x64.zip">Download for Windows</a>
+      <p>Extract the zip and double-click RAMP.exe. There is nothing to install. If Windows warns about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    </div>
+    <div class="os">
+      <h3>macOS</h3>
+      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-macos-universal.zip">Download for macOS</a>
+      <p>Unzip it, move RAMP to Applications and open it. RAMP is not signed by Apple, so macOS blocks it the first time. Go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. Works on Apple silicon and Intel, from macOS 11.</p>
+    </div>
+    <p>The first launch fetches a week of history and can take a minute or two. RAMP then updates every 15 minutes while it is open, and sends a notification when an alert is due.</p>
+  </div>
+  <figure>
+    <img src="app-lewes.png" width="2240" height="1480" loading="lazy" alt="The app in its light theme, showing three days of tides at Lewes below dashed watch and action lines.">
+    <figcaption>Three days of tides at Lewes, below the watch and action levels. The app follows your light or dark setting.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band term" id="terminal"><div class="in">
+  <h2>Or run it in a terminal</h2>
+  <p class="lead">The command-line version has its own live dashboard, runs on Linux too, and can feed scripts and scheduled jobs.</p>
+  <figure>
+    <div class="shot" tabindex="0" role="region" aria-label="Screenshot of the terminal dashboard">
+      <img src="dashboard.png" loading="lazy" width="1952" height="1152" alt="The RAMP dashboard: a card for each gauge with its latest level and trend, a chart of Lewes and Barcombe over 24 hours, and a rainfall strip.">
+    </div>
+    <figcaption>The dashboard on Christmas Day 2026. The yellow line is the tide at Lewes, and the blue line is the river at Barcombe. Both are drawn as a percentage of each gauge’s normal range.</figcaption>
+  </figure>
   <div class="get">
     <div class="os">
       <h3>macOS</h3>
@@ -161,7 +199,7 @@ footer p{max-width:80ch}
       <pre tabindex="0"><code>curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz | tar -xz
 ./ouse-cli status</code></pre>
       <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz">Download for macOS</a>
-      <p>The program is not signed by Apple, so macOS may block a copy downloaded in a browser. The command above avoids that.</p>
+      <p>The program is not signed by Apple, so macOS may block a copy downloaded in a browser. The commands above avoid that.</p>
     </div>
     <div class="os">
       <h3>Windows</h3>
@@ -184,7 +222,7 @@ tar -xf ouse-cli-windows-x64.zip
 </div></section>
 
 <section class="band use" id="commands"><div class="in">
-  <h2>Six commands cover everything</h2>
+  <h2>Six terminal commands</h2>
   <dl>
     <dt><code>ouse-cli status</code></dt><dd>Fetches the latest reading for every gauge, says how old it is, and marks anything out of date.</dd>
     <dt><code>ouse-cli tui</code></dt><dd>Opens the live dashboard. Press <kbd>←</kbd> <kbd>→</kbd> to pick a gauge, <kbd>t</kbd> to switch between 24 hours, 72 hours and 7 days, <kbd>r</kbd> to refresh and <kbd>q</kbd> to quit.</dd>

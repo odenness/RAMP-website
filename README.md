@@ -12,9 +12,21 @@ water is rising.
 **[Visit the website](https://odenness.github.io/RAMP-website/)** or
 **[download the latest version](https://github.com/odenness/RAMP-website/releases/latest)**.
 
-![The RAMP dashboard, with a card for each gauge, a 24 hour chart and a rainfall strip](site/dashboard.png)
+![The RAMP desktop app, with a list of gauges and a week of levels and rain at Beddingham marsh](site/app-marsh.png)
 
-## Get started
+## Desktop app
+
+- **Windows:** [download the app](https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-windows-x64.zip), extract it and
+  double-click `RAMP.exe`.
+- **macOS:** [download the app](https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-macos-universal.zip), unzip it and move
+  RAMP to Applications.
+
+The app is not signed, so Windows or macOS may block it the first time. The
+[website](https://odenness.github.io/RAMP-website/#download) explains how to open it.
+
+## In a terminal
+
+![The terminal dashboard, with a card for each gauge, a 24 hour chart and a rainfall strip](site/dashboard.png)
 
 **macOS**, in Terminal:
 
