@@ -14,7 +14,7 @@
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{color-scheme:light;--deep:#12495a;--night:#0b2d38;--water:#2ba3b4;--shallow:#9bdada;--board:#f6f1e1;--amber:#f5a331;--ink:#0f3440}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,pre,dl,dd,ol,ul{margin:0}
 h1,h2,h3{line-height:1.08;text-wrap:balance}
@@ -41,6 +41,7 @@ nav .brand{gap:12px;margin-right:auto;font:800 24px "JetBrains Mono",monospace}
 .hero header{padding-inline:max(5vw,16px)}
 .pitch{max-width:min(560px,50vw);padding-block:clamp(36px,6vw,84px) 330px}
 .pitch p{margin-block:20px 28px;font-size:20px;line-height:1.45;color:#d9ecee}
+.pick{display:flex;flex-wrap:wrap;gap:12px}
 .pitch small{display:block;margin-top:14px;font-size:15px;color:#b9d8dc}
 
 .dash{background:var(--water);padding-top:0;position:relative;margin-top:-1px}
@@ -87,7 +88,7 @@ kbd{padding:1px 7px;border:1px solid #6fa3b0;border-radius:4px;font:15px "JetBra
 footer{background:var(--night);color:#c9e0e3;font-size:16px}
 footer .in{display:grid;gap:12px}
 footer p{max-width:80ch}
-@media(max-width:860px){
+@media(max-width:960px){
   .get,.two,.split{grid-template-columns:minmax(0,1fr)}
   .hero>svg{top:auto;height:420px}
   .pitch{max-width:560px;padding-block:28px 400px}
@@ -147,8 +148,8 @@ footer p{max-width:80ch}
     <div class="pitch" id="top">
       <h1>River and marsh levels, live on your desktop</h1>
       <p>RAMP is the River And Marsh Poller. It checks ten gauges around Barcombe and Ringmer every 15 minutes, keeps the history, and tells you when the water is rising.</p>
-      <a class="btn" href="#download">Download the latest build</a>
-      <small>An app for Windows and macOS, and a terminal version that also runs on Linux. No account or API key.</small>
+      <div class="pick"><a class="btn" href="#windows">Get RAMP for Windows</a><a class="btn" href="#macos">Get RAMP for macOS</a></div>
+      <small>There is also a <a href="#terminal">terminal version</a>, which runs on Linux too. No account or API key.</small>
     </div>
   </div></header>
 </div>
@@ -167,12 +168,12 @@ footer p{max-width:80ch}
   <div>
     <h2>Get the desktop app</h2>
     <div class="os">
-      <h3>Windows</h3>
+      <h3 id="windows">Windows</h3>
       <span class="btn soon">Coming soon for Windows</span>
       <p>Extract the zip and double-click RAMP.exe. There is nothing to install. If Windows warns about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>.</p>
     </div>
     <div class="os">
-      <h3>macOS</h3>
+      <h3 id="macos">macOS</h3>
       <span class="btn soon">Coming soon for macOS</span>
       <p>Unzip it, move RAMP to Applications and open it. RAMP is not signed by Apple, so macOS blocks it the first time. Go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. Works on Apple silicon and Intel, from macOS 11.</p>
     </div>
