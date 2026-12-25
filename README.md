@@ -10,17 +10,15 @@ levels around Barcombe and Ringmer, East Sussex, keeps their history, and tells 
 water is rising.
 
 **[Visit the website](https://odenness.github.io/RAMP-website/)** or
-**[download the latest version](https://github.com/odenness/RAMP-website/releases/latest)**.
+**[download the latest version](https://odenness.github.io/RAMP-website/#download)**.
 
 ![The RAMP desktop app, with a list of gauges and a week of levels and rain at Beddingham marsh](site/app-marsh.png)
 
 ## Desktop app
 
-Coming soon: these downloads arrive with version 0.2.0.
-
-- **Windows:** [download the app](https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-windows-x64.zip), extract it and
+- **Windows:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-windows-x64.zip), extract it and
   double-click `RAMP.exe`.
-- **macOS:** [download the app](https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-macos-universal.zip), unzip it and move
+- **macOS:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-macos-universal.zip), unzip it and move
   RAMP to Applications.
 
 The app is not signed, so Windows or macOS may block it the first time. The
@@ -33,14 +31,14 @@ The app is not signed, so Windows or macOS may block it the first time. The
 **macOS**, in Terminal:
 
 ```sh
-curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz | tar -xz
+curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-macos-universal.tar.gz | tar -xz
 ./ouse-cli status
 ```
 
 **Windows**, in PowerShell:
 
 ```powershell
-curl.exe -fLO https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-windows-x64.zip
+curl.exe -fLO https://odenness.github.io/RAMP-website/downloads/ouse-cli-windows-x64.zip
 tar -xf ouse-cli-windows-x64.zip
 .\ouse-cli status
 ```
@@ -48,7 +46,7 @@ tar -xf ouse-cli-windows-x64.zip
 **Linux**:
 
 ```sh
-curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-linux-x64.tar.gz | tar -xz
+curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-linux-x64.tar.gz | tar -xz
 ./ouse-cli status
 ```
 
@@ -62,8 +60,8 @@ or call Floodline on 0345 988 1188.
 
 ## About this repository
 
-It holds the website, in `site/`, and the public downloads, under
-[Releases](https://github.com/odenness/RAMP-website/releases). Changes to `site/` on `main` go
+It holds the website, in `site/`, and the public downloads, in
+`site/downloads/` (version 0.2.0). Changes to `site/` on `main` go
 live by themselves.
 
 Uses Environment Agency flood and river level data from the real-time data API (Beta), under the

@@ -28,8 +28,7 @@ code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font
 .band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
 .in{max-width:1180px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:6px;background:var(--amber);color:#1d1400;font-weight:700;text-decoration:none}
-.soon{background:#e4e0d2;color:#4a4636}
-.btn:not(.soon):hover{background:#ffb751}
+.btn:hover{background:#ffb751}
 
 .hero{position:relative;background:var(--night);color:#fff}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -169,12 +168,12 @@ footer p{max-width:80ch}
     <h2>Get the desktop app</h2>
     <div class="os">
       <h3 id="windows">Windows</h3>
-      <span class="btn soon">Coming soon for Windows</span>
+      <a class="btn" href="downloads/RAMP-desktop-windows-x64.zip">Download for Windows</a>
       <p>Extract the zip and double-click RAMP.exe. There is nothing to install. If Windows warns about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>.</p>
     </div>
     <div class="os">
       <h3 id="macos">macOS</h3>
-      <span class="btn soon">Coming soon for macOS</span>
+      <a class="btn" href="downloads/RAMP-desktop-macos-universal.zip">Download for macOS</a>
       <p>Unzip it, move RAMP to Applications and open it. RAMP is not signed by Apple, so macOS blocks it the first time. Go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. Works on Apple silicon and Intel, from macOS 11.</p>
     </div>
     <p>The first launch fetches a week of history and can take a minute or two. RAMP then updates every 15 minutes while it is open, and sends a notification when an alert is due.</p>
@@ -198,29 +197,29 @@ footer p{max-width:80ch}
     <div class="os">
       <h3>macOS</h3>
       <p>For Apple silicon and Intel. Paste this into Terminal:</p>
-      <pre tabindex="0"><code>curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz | tar -xz
+      <pre tabindex="0"><code>curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-macos-universal.tar.gz | tar -xz
 ./ouse-cli status</code></pre>
-      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz">Download for macOS</a>
+      <a class="btn" href="downloads/ouse-cli-macos-universal.tar.gz">Download for macOS</a>
       <p>The program is not signed by Apple, so macOS may block a copy downloaded in a browser. The commands above avoid that.</p>
     </div>
     <div class="os">
       <h3>Windows</h3>
       <p>For 64-bit Windows 10 and 11. Paste this into PowerShell:</p>
-      <pre tabindex="0"><code>curl.exe -fLO https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-windows-x64.zip
+      <pre tabindex="0"><code>curl.exe -fLO https://odenness.github.io/RAMP-website/downloads/ouse-cli-windows-x64.zip
 tar -xf ouse-cli-windows-x64.zip
 .\ouse-cli status</code></pre>
-      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-windows-x64.zip">Download for Windows</a>
+      <a class="btn" href="downloads/ouse-cli-windows-x64.zip">Download for Windows</a>
       <p>Run it from PowerShell or Terminal. Double-clicking the file only flashes a window.</p>
     </div>
     <div class="os">
       <h3>Linux</h3>
       <p>For 64-bit Intel and AMD, on any distribution. Paste this into a shell:</p>
-      <pre tabindex="0"><code>curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-linux-x64.tar.gz | tar -xz
+      <pre tabindex="0"><code>curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-linux-x64.tar.gz | tar -xz
 ./ouse-cli status</code></pre>
-      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-linux-x64.tar.gz">Download for Linux</a>
+      <a class="btn" href="downloads/ouse-cli-linux-x64.tar.gz">Download for Linux</a>
     </div>
   </div>
-  <p class="after">The first run fetches two days of history and can take a minute or two. These links always fetch the newest version, so run the same commands again to update. Older ones are on the <a href="https://github.com/odenness/RAMP-website/releases">releases page</a>.</p>
+  <p class="after">The first run fetches two days of history and can take a minute or two. These links always fetch the newest version, so run the same commands again to update.</p>
 </div></section>
 
 <section class="band use" id="commands"><div class="in">
