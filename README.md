@@ -16,6 +16,8 @@ water is rising.
 
 ## Desktop app
 
+Coming soon: these downloads arrive with version 0.2.0.
+
 - **Windows:** [download the app](https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-windows-x64.zip), extract it and
   double-click `RAMP.exe`.
 - **macOS:** [download the app](https://github.com/odenness/RAMP-website/releases/latest/download/RAMP-desktop-macos-universal.zip), unzip it and move
