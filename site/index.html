@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAMP: River And Marsh Poller</title>
+<meta name="description" content="Live river, marsh and rain levels around Barcombe and Ringmer, in your terminal. Free downloads for macOS, Windows and Linux.">
+<meta name="theme-color" content="#0d3542">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light;--deep:#12495a;--night:#0b2d38;--water:#2ba3b4;--shallow:#9bdada;--board:#f6f1e1;--amber:#f5a331;--ink:#0f3440}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,pre,dl,dd,ol,ul{margin:0}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:22px;font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,pre:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+img,svg{display:block;max-width:100%}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:6px;background:var(--amber);color:#1d1400;font-weight:700;text-decoration:none}
+.btn:hover{background:#ffb751}
+
+.hero{position:relative;background:var(--night);color:#fff}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:18px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav .brand{gap:12px;margin-right:auto;font:800 24px "JetBrains Mono",monospace}
+.hero header{padding-inline:max(5vw,16px)}
+.pitch{max-width:560px;padding-block:clamp(36px,6vw,84px) 330px}
+.pitch p{margin-block:20px 28px;font-size:20px;line-height:1.45;color:#d9ecee}
+.pitch small{display:block;margin-top:14px;font-size:15px;color:#b9d8dc}
+
+.dash{background:var(--water);padding-top:0;position:relative;margin-top:-1px}
+.dash figure{margin:0 auto;max-width:1060px;transform:translateY(-120px);margin-bottom:-120px}
+.dash .shot{overflow-x:auto;border-radius:10px;background:var(--night);box-shadow:0 18px 0 -6px #1d7f90}
+.dash img{width:100%;height:auto}
+.dash figcaption{margin-top:30px;max-width:70ch;color:#062833}
+
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.os{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.os p{font-size:16px}
+.os pre{width:100%}
+pre{overflow-x:auto;background:var(--night);color:#e8f3f4;border-radius:8px;padding:16px 18px;line-height:1.7;tab-size:2}
+pre b{font-weight:400;color:#8fc4cc}
+.copy{margin-top:-4px;min-height:44px;padding:0 16px;border:2px solid var(--deep);border-radius:6px;background:none;color:var(--deep);font:700 16px Overpass,Arial,sans-serif;cursor:pointer}
+.copy:hover{background:#e3f3f4}
+.after{margin-top:36px;max-width:75ch}
+
+.use{background:var(--deep);color:#fff}
+.use dl{margin-top:36px;display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);font-size:18px}
+.use dt,.after code{white-space:nowrap}
+.use dd{padding-block:16px;border-top:1px solid #3a7080}
+.use dt code{font-size:17px;color:var(--amber);overflow-wrap:anywhere}
+.use dd{color:#e2f0f2;max-width:62ch}
+kbd{padding:1px 7px;border:1px solid #6fa3b0;border-radius:4px;font:15px "JetBrains Mono",monospace}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.two p,.two ul{margin-top:18px}
+.levels{list-style:none;padding:0}
+.levels li{padding-block:12px;border-top:2px solid var(--shallow)}
+.levels b{display:block}
+.note{background:var(--amber);color:#1d1400}
+.note p{max-width:62ch;margin-top:12px;font-size:19px}
+footer{background:var(--night);color:#c9e0e3;font-size:16px}
+footer .in{display:grid;gap:12px}
+footer p{max-width:80ch}
+@media(max-width:860px){
+  .get,.two{grid-template-columns:minmax(0,1fr)}
+  .hero>svg{top:auto;height:420px}
+  .pitch{padding-block:28px 400px}
+  .dash figure{transform:translateY(-60px);margin-bottom:-60px}
+  .dash img{width:auto;max-width:none;height:400px}
+}
+@media(max-width:600px){
+  .use dl{grid-template-columns:minmax(0,1fr)}
+  .use dd{border:0;padding-top:0}.use dt{padding-bottom:6px}
+  nav a:not(.brand):not(.keep){display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <!-- The gauge board from the logo, standing in the river at dusk. -->
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b2d38"/><stop offset="1" stop-color="#1f6a7c"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d8396"/><stop offset="1" stop-color="#2ba3b4"/></linearGradient>
+      <clipPath id="under"><path d="M0 548q90-26 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V760H0z"/></clipPath>
+      <g id="e"><path d="M0 0h96v26H32v26h64v26H32v26h64v26H0z"/></g>
+      <g id="board"><use href="#e"/><use href="#e" y="156"/><use href="#e" y="312"/><use href="#e" y="468"/></g>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h1440v760H0z"/>
+    <path fill="#28788a" d="M0 470C180 400 330 420 520 440S850 350 1040 372s270 60 400 20V760H0z"/>
+    <path fill="#19596b" d="M0 500c220-50 420-10 640-12s420-66 800-28v300H0z"/>
+    <path fill="#12495a" d="M0 530c300-26 560-6 800-10s400-30 640-14v254H0z"/>
+    <!-- Board above the water: lit face, shaded edge -->
+    <path fill="#c9c2a8" d="M1214 96h16v600h-16z"/>
+    <path fill="#f6f1e1" d="M1062 104a14 14 0 0 1 14-14h128a14 14 0 0 1 14 14v600h-156z"/>
+    <g fill="#12495a"><use href="#board" x="1092" y="118"/></g>
+    <path fill="#f5a331" d="M1124 326h64v26h-64z"/>
+    <path fill="url(#sea)" d="M0 548q90-26 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V760H0z"/>
+    <g clip-path="url(#under)">
+      <path fill="#9bdada" d="M1030 500h156v260h-156z"/>
+      <g fill="#1d7f90"><use href="#board" x="1060" y="118"/></g>
+    </g>
+    <path fill="none" stroke="#9bdada" stroke-width="4" d="M0 548q90-26 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0"/>
+    <!-- Reeds -->
+    <g fill="none" stroke="#0b2d38" stroke-width="7" stroke-linecap="round">
+      <path d="M1330 640q-6-150 14-290M1362 650q4-170-14-330M1392 640q-2-120 26-250M1300 640q-4-90-22-170M1420 650q-4-90-30-190"/>
+    </g>
+    <g stroke="#0b2d38" stroke-width="20" stroke-linecap="round"><path d="M1343 362l5-50M1417 398l9-46"/></g>
+    <path fill="#0b2d38" d="M1440 612c-70-14-150 0-190 34-20 22 10 40 60 48 50 9 90 6 130 2z"/>
+  </svg>
+  <header><div class="in">
+    <nav aria-label="Main">
+      <a class="brand" href="#top"><img src="icon.svg" alt="" width="44" height="44">RAMP</a>
+      <a class="keep" href="#download">Download</a>
+      <a href="#commands">Commands</a>
+      <a href="#gauges">Gauges</a>
+      <a href="#alerts">Alerts</a>
+    </nav>
+    <div class="pitch" id="top">
+      <h1>River and marsh levels, live in your terminal</h1>
+      <p>RAMP is the River And Marsh Poller. It checks ten gauges around Barcombe and Ringmer every 15 minutes, keeps the history, and tells you when the water is rising.</p>
+      <a class="btn" href="#download">Download the latest build</a>
+      <small>macOS, Windows and Linux. No account or API key.</small>
+    </div>
+  </div></header>
+</div>
+
+<main>
+<section class="band dash">
+  <figure>
+    <div class="shot" tabindex="0" role="region" aria-label="Dashboard screenshot">
+      <img src="dashboard.png" width="1952" height="1152" alt="The RAMP dashboard: a card for each gauge with its latest level and trend, a chart of Lewes and Barcombe over 24 hours, and a rainfall strip.">
+    </div>
+    <figcaption>The dashboard on Christmas Day 2026. The yellow line is the tide at Lewes, and the blue line is the river at Barcombe. Both are drawn as a percentage of each gauge’s normal range.</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="download"><div class="in">
+  <h2>Download it and take a first reading</h2>
+  <div class="get">
+    <div class="os">
+      <h3>macOS</h3>
+      <p>For Apple silicon and Intel. Paste this into Terminal:</p>
+      <pre tabindex="0"><code>curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz | tar -xz
+./ouse-cli status</code></pre>
+      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-macos-universal.tar.gz">Download for macOS</a>
+      <p>The program is not signed by Apple, so macOS may block a copy downloaded in a browser. The command above avoids that.</p>
+    </div>
+    <div class="os">
+      <h3>Windows</h3>
+      <p>For 64-bit Windows 10 and 11. Paste this into PowerShell:</p>
+      <pre tabindex="0"><code>curl.exe -fLO https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-windows-x64.zip
+tar -xf ouse-cli-windows-x64.zip
+.\ouse-cli status</code></pre>
+      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-windows-x64.zip">Download for Windows</a>
+      <p>Run it from PowerShell or Terminal. Double-clicking the file only flashes a window.</p>
+    </div>
+    <div class="os">
+      <h3>Linux</h3>
+      <p>For 64-bit Intel and AMD, on any distribution. Paste this into a shell:</p>
+      <pre tabindex="0"><code>curl -fL https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-linux-x64.tar.gz | tar -xz
+./ouse-cli status</code></pre>
+      <a class="btn" href="https://github.com/odenness/RAMP-website/releases/latest/download/ouse-cli-linux-x64.tar.gz">Download for Linux</a>
+    </div>
+  </div>
+  <p class="after">The first run fetches two days of history and can take a minute or two. These links always fetch the newest version, so run the same commands again to update. Older ones are on the <a href="https://github.com/odenness/RAMP-website/releases">releases page</a>.</p>
+</div></section>
+
+<section class="band use" id="commands"><div class="in">
+  <h2>Six commands cover everything</h2>
+  <dl>
+    <dt><code>ouse-cli status</code></dt><dd>Fetches the latest reading for every gauge, says how old it is, and marks anything out of date.</dd>
+    <dt><code>ouse-cli tui</code></dt><dd>Opens the live dashboard. Press <kbd>←</kbd> <kbd>→</kbd> to pick a gauge, <kbd>t</kbd> to switch between 24 hours, 72 hours and 7 days, <kbd>r</kbd> to refresh and <kbd>q</kbd> to quit.</dd>
+    <dt><code>ouse-cli watch</code></dt><dd>Keeps checking every 15 minutes and prints an alert when one is due. Leave it running in a spare window.</dd>
+    <dt><code>ouse-cli digest</code></dt><dd>Shows how each level has changed over 1, 3 and 6 hours, plus rainfall totals, from saved readings.</dd>
+    <dt><code>ouse-cli ingest --once</code></dt><dd>Saves new readings and exits, which suits a scheduled job. Add <code>--backfill 672</code> to fetch the last four weeks.</dd>
+    <dt><code>ouse-cli alert-check</code></dt><dd>Prints any new alerts from saved readings, and nothing if there are none.</dd>
+  </dl>
+  <p class="after">In the folder you downloaded to, start each command with <code>./</code> on macOS and Linux, or <code>.\</code> on Windows. Add <code>--json</code> to <code>status</code>, <code>digest</code>, <code>watch</code> or <code>alert-check</code> to feed another program.</p>
+</div></section>
+
+<section class="band" id="gauges"><div class="in two">
+  <div>
+    <h2>Ten gauges, from Isfield to Lewes</h2>
+    <ul class="levels">
+      <li><b>River Ouse and Uck</b>Barcombe, Barcombe Gates, Anchor Gates, Goldbridge, Isfield</li>
+      <li><b>Tidal Ouse</b>Barcombe tidal, Lewes</li>
+      <li><b>Marsh</b>Beddingham pumping station</li>
+      <li><b>Rain</b>Barcombe, Ringmer</li>
+    </ul>
+    <p>To choose your own gauges, edit a copy of the <a href="stations.toml" download>gauge list</a> and run <code>ouse-cli --config stations.toml status</code>. The Environment Agency lists <a href="https://environment.data.gov.uk/flood-monitoring/id/stations?lat=50.9&amp;long=0.05&amp;dist=10">the gauges nearby</a>.</p>
+  </div>
+  <div id="alerts">
+    <h2>Alerts that don’t repeat themselves</h2>
+    <ul class="levels">
+      <li><b>Above action</b>The level at which property may flood</li>
+      <li><b>Above watch</b>The level at which low-lying land may flood</li>
+      <li><b>Rising fast</b>A quick, sustained rise over two hours</li>
+      <li><b>Stale</b>No new reading for 90 minutes</li>
+    </ul>
+    <p>Each kind of alert fires at most once every three hours for a gauge. The rising-fast rates, and the watch level at Beddingham, are RAMP’s own estimates. The other levels come from the Environment Agency.</p>
+  </div>
+</div></section>
+
+<section class="band note"><div class="in">
+  <h2>This is not a flood warning service</h2>
+  <p>RAMP is a hobby tool, and its readings can be late or missing. For warnings, use <a href="https://www.gov.uk/check-flooding">Check for flooding</a> or call Floodline on <a href="tel:03459881188">0345 988 1188</a>.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <p>Uses Environment Agency flood and river level data from the real-time data API (Beta), under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+</div></footer>
+
+<script>
+if (navigator.clipboard) for (const pre of document.querySelectorAll('.os pre')) {
+  const button = Object.assign(document.createElement('button'), { className: 'copy', textContent: 'Copy commands' });
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); button.textContent = 'Copied'; }
+    catch { button.textContent = 'Select and copy by hand'; }
+    setTimeout(() => button.textContent = 'Copy commands', 2000);
+  };
+  pre.after(button);
+}
+</script>
+</body>
+</html>

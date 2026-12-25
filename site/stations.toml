@@ -1,0 +1,150 @@
+# River, marsh and rain gauges around Barcombe and Ringmer, East Sussex.
+#
+# `id`       Key used in the database and on the command line. The Environment
+#            Agency (EA) station reference works well.
+# `measure`  The exact EA measure to poll. It is named explicitly because one
+#            station can publish several series, some of them long dead (the
+#            Barcombe downstage series stopped in 2020).
+# `typical_low` / `typical_high`
+#            EA "normal range".
+# `watch_level`
+#            The level at which the EA says low-lying land may flood.
+# `action_level`
+#            The level at which the EA says property may flood. Left out where
+#            the EA does not publish one.
+# `rise_per_hour`
+#            Sustained rise, in m/h, that raises a RisingFast alert. These are
+#            not EA figures: they were set against the readings for 27 November to
+#            25 December 2026, which include one spell of high water. Tune them. Leave it out for tidal
+#            gauges, which would otherwise alert on every incoming tide.
+#
+# Levels are metres above each station's own datum (mASD) or above Ordnance Datum
+# (mAOD), so do not compare raw levels between stations. The TUI chart plots
+# "% of normal range" for that reason.
+#
+# To find more: https://environment.data.gov.uk/flood-monitoring/id/stations?lat=50.9&long=0.05&dist=10
+
+[settings]
+poll_minutes = 15          # The EA publishes every 15 minutes; do not go lower.
+jitter_seconds = 30        # Random 0..n second delay before each scheduled poll.
+stale_after_minutes = 90
+cooldown_minutes = 180     # Minimum gap between two alerts of one kind per station.
+hysteresis_m = 0.03        # Level must fall this far below a threshold to clear it.
+rise_window_minutes = 120  # Window for the rate-of-rise slope.
+backfill_hours = 48        # History fetched on first run, and the default for --backfill.
+primary = "8635SE"         # Station the TUI compares the others against.
+
+# --- River Ouse at and above Barcombe -------------------------------------------
+
+[[station]]
+id = "8635SE"
+label = "Barcombe"
+kind = "level"
+unit = "m"
+measure = "8635SE-level-stage-i-15_min-mASD"
+typical_low = 0.08
+typical_high = 1.00
+watch_level = 1.00
+rise_per_hour = 0.05
+
+[[station]]
+id = "E8654"
+label = "Barcombe Gates"
+kind = "gate"
+unit = "m"
+measure = "E8654-level-stage-i-15_min-mASD"
+typical_low = 5.25
+typical_high = 5.70
+watch_level = 5.70
+rise_per_hour = 0.15
+
+[[station]]
+id = "E8330"
+label = "Anchor Gates"
+kind = "gate"
+unit = "m"
+measure = "E8330-level-stage-i-15_min-mAOD"
+typical_low = 5.20
+typical_high = 7.00
+watch_level = 7.10
+action_level = 7.30
+rise_per_hour = 0.25
+
+[[station]]
+id = "E8221"
+label = "Goldbridge"
+kind = "level"
+unit = "m"
+measure = "E8221-level-stage-i-15_min-mASD"
+typical_low = 0.24
+typical_high = 1.75
+watch_level = 1.75
+rise_per_hour = 0.08
+
+[[station]]
+id = "E8293"
+label = "Isfield (Uck)"
+kind = "level"
+unit = "m"
+measure = "E8293-level-stage-i-15_min-mASD"
+typical_low = 0.05
+typical_high = 1.50
+watch_level = 1.50
+rise_per_hour = 0.15
+
+# --- Tidal Ouse: no rise_per_hour, because the tide moves these twice a day --------
+
+[[station]]
+id = "E8371"
+label = "Barcombe tidal"
+kind = "level"
+unit = "m"
+measure = "E8371-level-stage-i-15_min-mAOD"
+typical_low = 1.80
+typical_high = 5.70
+watch_level = 6.25
+action_level = 6.75
+
+[[station]]
+id = "E8970"
+label = "Lewes (tidal)"
+kind = "level"
+unit = "m"
+measure = "E8970-level-tidal_level-i-15_min-mAOD"
+typical_low = 0.30
+typical_high = 2.90
+watch_level = 4.00
+action_level = 4.60
+
+# --- Marsh: the pumped levels south of Ringmer -------------------------------------
+# The EA publishes no normal range or thresholds for this one. The typical range is
+# riverlevels.uk's 90% band. The pumps let the level cycle to about 1.5 m on most
+# days, so the watch level is a guess set just above that.
+
+[[station]]
+id = "E7441"
+label = "Beddingham marsh"
+kind = "level"
+unit = "m"
+measure = "E7441-level-stage-i-15_min-mAOD"
+typical_low = 1.01
+typical_high = 1.49
+watch_level = 1.60
+rise_per_hour = 0.10
+
+# --- Rain: readings are millimetres per 15 minutes -----------------------------------
+# For rain gauges, watch_level and action_level (if set) apply to the 6 hour total.
+
+[[station]]
+id = "E8530"
+label = "Barcombe rain"
+kind = "rainfall"
+unit = "mm"
+measure = "E8530-rainfall-tipping_bucket_raingauge-t-15_min-mm"
+
+[[station]]
+id = "E8770"
+label = "Ringmer rain"
+kind = "rainfall"
+unit = "mm"
+measure = "E8770-rainfall-tipping_bucket_raingauge-t-15_min-mm"
