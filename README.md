@@ -18,7 +18,7 @@ water is rising.
 
 - **Windows:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-windows-x64.zip), extract it and
   double-click `RAMP.exe`.
-- **macOS:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-macos-universal.zip), unzip it and move
+- **macOS:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-macos-universal.dmg), open the DMG and drag
   RAMP to Applications.
 
 The app is not signed, so Windows or macOS may block it the first time. The
@@ -61,7 +61,7 @@ or call Floodline on 0345 988 1188.
 ## About this repository
 
 It holds the website, in `site/`, and the public downloads, in
-`site/downloads/` (version 0.2.0). Changes to `site/` on `main` go
+`site/downloads/` (version 0.2.1). Changes to `site/` on `main` go
 live by themselves.
 
 Uses Environment Agency flood and river level data from the real-time data API (Beta), under the
