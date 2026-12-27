@@ -67,11 +67,11 @@
   const clip = $("#window rect");
   const point = $("#point");
   const phases = [
-    {x:194, value:"6.38 m", trend:"Steady", color:"#9addc9",
+    {x:194, value:"6.38 m", trend:"Steady", color:"#9adadb",
       detail:"The river is within its usual range."},
     {x:378, value:"7.02 m", trend:"Rising fast", color:"#f5cd7d",
       detail:"A rise of 64 cm in two hours triggers a rapid rise alert."},
-    {x:470, value:"7.16 m", trend:"Above watch", color:"#ffa76c",
+    {x:470, value:"7.16 m", trend:"Above watch", color:"#f5a331",
       detail:"The water has passed 7.10 m. RAMP sends a watch alert."}
   ];
   let phase = 0;

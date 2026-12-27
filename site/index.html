@@ -5,27 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RAMP — River And Marsh Poller</title>
   <meta name="description" content="Follow the rivers, marshes and rainfall of East Sussex. Free river monitoring and desktop alerts for Windows and macOS, with a terminal dashboard for Linux too.">
-  <meta name="theme-color" content="#0b1415">
+  <meta name="theme-color" content="#061014">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/fraunces.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="ouse.webp" as="image" media="(min-width: 721px)">
   <link rel="preload" href="ouse-mobile.webp" as="image" media="(max-width: 720px)">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="ramp.js"></script>
+  <link rel="stylesheet" href="style.css?v=f92a4b64">
+  <script defer src="ramp.js?v=9af43c8a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <symbol id="ramp-mark" viewBox="0 0 84 72">
-      <g stroke="currentColor" fill="none" stroke-width="4.6" stroke-linecap="round">
-        <path d="M42 4v7M24 9l3.6 6.2M10.8 22.3l6.2 3.6M60 9l-3.6 6.2M73.2 22.3 67 25.9M5 39h7M79 39h-7"/>
-        <path d="M5 48c6 3.2 12 3.2 18.5 0s12.5-3.2 18.5 0 12 3.2 18.5 0 12.5-3.2 18.5 0M13 59q5.5-.1 10.5-2.7c6.5-3.2 12.5-3.2 18.5 0s12 3.2 18.5 0q5-2.6 10.5-2.6M25 64.5c6-2.6 11.3-2.3 17 .6s11.8 3.1 17.6.4"/>
-      </g>
-      <path fill="currentColor" d="M19 40.6a23 23 0 0 1 46-1.2C55 42.7 53 44 44 39.8s-15.4-3.5-25 .8Z"/>
-    </symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
@@ -41,7 +34,7 @@
 
 <header>
   <nav class="wrap" aria-label="Main">
-    <a href="#top" class="brand"><svg viewBox="0 0 84 72" aria-hidden="true"><use href="#ramp-mark"/></svg>RAMP</a>
+    <a href="#top" class="brand"><img src="logo-dark.svg" width="1273" height="512" alt="RAMP"></a>
     <div class="navlinks" id="navigation">
       <a href="#how-it-works">How it works</a>
       <a href="#gauges">Gauges</a>
@@ -58,7 +51,7 @@
       <div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="pitch wrap">
-      <svg class="sun" viewBox="0 0 84 72" aria-hidden="true"><use href="#ramp-mark"/></svg>
+      <img class="gauge-mark" src="icon.svg" width="512" height="512" alt="">
       <h1 id="headline">Watch the water. <br>Know when it rises.</h1>
       <p>RAMP brings river levels, marsh readings and rainfall from ten East Sussex gauges to your desktop every 15 minutes.</p>
       <div class="actions">
@@ -101,14 +94,14 @@
           <path id="levels" d="M10 147 33 149 56 144 79 149 102 144 125 147 148 144 171 145 194 135 217 128 240 112 263 102 286 88 309 80 332 68 355 59 378 52 401 48 424 45 447 37 470 32"/>
         </defs>
         <path d="M10 86H470 M10 132H470 M10 178H470" stroke="currentColor" stroke-opacity=".16"/>
-        <path d="M10 41H470" stroke="#ffb079" stroke-dasharray="6 6"/>
-        <text x="10" y="27" fill="#ffb079">Watch 7.10 m</text>
+        <path d="M10 41H470" stroke="#f5b75f" stroke-dasharray="6 6"/>
+        <text x="10" y="27" fill="#f5b75f">Watch 7.10 m</text>
         <g clip-path="url(#window)">
           <path fill="url(#fill)" d="M10 147 33 149 56 144 79 149 102 144 125 147 148 144 171 145 194 135 217 128 240 112 263 102 286 88 309 80 332 68 355 59 378 52 401 48 424 45 447 37 470 32V180H10Z"/>
           <use href="#levels" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/>
         </g>
         <g id="point" transform="translate(470 32)" fill="currentColor"><circle r="10" opacity=".22"/><circle r="5"/></g>
-        <g fill="#a6b6b1"><text x="10" y="207">04:00</text><text x="194" y="207" text-anchor="middle">06:00</text><text x="378" y="207" text-anchor="middle">08:00</text><text x="470" y="207" text-anchor="end">09:00</text></g>
+        <g fill="#a9c4cb"><text x="10" y="207">04:00</text><text x="194" y="207" text-anchor="middle">06:00</text><text x="378" y="207" text-anchor="middle">08:00</text><text x="470" y="207" text-anchor="end">09:00</text></g>
       </svg>
       <figcaption id="example-note">The water has passed 7.10 m. RAMP sends a watch alert.</figcaption>
     </figure>
@@ -165,7 +158,7 @@
   <section class="band downloads" id="download">
     <div class="wrap">
       <div class="intro">
-        <svg class="sun" viewBox="0 0 84 72" aria-hidden="true"><use href="#ramp-mark"/></svg>
+        <img class="gauge-mark" src="icon.svg" width="512" height="512" alt="">
         <h2>Get RAMP for desktop.</h2>
         <p>Free to use. No account or API key needed.</p>
       </div>
@@ -247,7 +240,7 @@ tar -xf ramp-windows-x64.zip
 </main>
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 84 72" aria-hidden="true"><use href="#ramp-mark"/></svg>RAMP</a>
+    <a class="brand" href="#top"><img src="logo-dark.svg" width="1273" height="512" alt="RAMP"></a>
     <p>Uses Environment Agency flood and river level data from the real-time data API (Beta), under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
     <a class="back" href="#top">Back to top ↑</a>
   </div>
