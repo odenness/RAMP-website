@@ -169,7 +169,7 @@ footer p{max-width:80ch}
     <div class="os">
       <h3 id="windows">Windows</h3>
       <a class="btn" href="downloads/RAMP-desktop-windows-x64.zip">Download for Windows</a>
-      <p>Extract the zip and double-click RAMP.exe. There is nothing to install. If Windows warns about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+      <p>Extract the zip and double-click RAMP-desktop.exe. There is nothing to install. If Windows warns about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>.</p>
     </div>
     <div class="os">
       <h3 id="macos">macOS</h3>
@@ -197,26 +197,26 @@ footer p{max-width:80ch}
     <div class="os">
       <h3>macOS</h3>
       <p>For Apple silicon and Intel. Paste this into Terminal:</p>
-      <pre tabindex="0"><code>curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-macos-universal.tar.gz | tar -xz
-./ouse-cli status</code></pre>
-      <a class="btn" href="downloads/ouse-cli-macos-universal.tar.gz">Download for macOS</a>
+      <pre tabindex="0"><code>curl -fL https://odenness.github.io/RAMP-website/downloads/ramp-macos-universal.tar.gz | tar -xz
+./ramp status</code></pre>
+      <a class="btn" href="downloads/ramp-macos-universal.tar.gz">Download for macOS</a>
       <p>The program is not signed by Apple, so macOS may block a copy downloaded in a browser. The commands above avoid that.</p>
     </div>
     <div class="os">
       <h3>Windows</h3>
       <p>For 64-bit Windows 10 and 11. Paste this into PowerShell:</p>
-      <pre tabindex="0"><code>curl.exe -fLO https://odenness.github.io/RAMP-website/downloads/ouse-cli-windows-x64.zip
-tar -xf ouse-cli-windows-x64.zip
-.\ouse-cli status</code></pre>
-      <a class="btn" href="downloads/ouse-cli-windows-x64.zip">Download for Windows</a>
+      <pre tabindex="0"><code>curl.exe -fLO https://odenness.github.io/RAMP-website/downloads/ramp-windows-x64.zip
+tar -xf ramp-windows-x64.zip
+.\ramp status</code></pre>
+      <a class="btn" href="downloads/ramp-windows-x64.zip">Download for Windows</a>
       <p>Run it from PowerShell or Terminal. Double-clicking the file only flashes a window.</p>
     </div>
     <div class="os">
       <h3>Linux</h3>
       <p>For 64-bit Intel and AMD, on any distribution. Paste this into a shell:</p>
-      <pre tabindex="0"><code>curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-linux-x64.tar.gz | tar -xz
-./ouse-cli status</code></pre>
-      <a class="btn" href="downloads/ouse-cli-linux-x64.tar.gz">Download for Linux</a>
+      <pre tabindex="0"><code>curl -fL https://odenness.github.io/RAMP-website/downloads/ramp-linux-x64.tar.gz | tar -xz
+./ramp status</code></pre>
+      <a class="btn" href="downloads/ramp-linux-x64.tar.gz">Download for Linux</a>
     </div>
   </div>
   <p class="after">The first run fetches two days of history and can take a minute or two. These links always fetch the newest version, so run the same commands again to update.</p>
@@ -225,12 +225,12 @@ tar -xf ouse-cli-windows-x64.zip
 <section class="band use" id="commands"><div class="in">
   <h2>Six terminal commands</h2>
   <dl>
-    <dt><code>ouse-cli status</code></dt><dd>Fetches the latest reading for every gauge, says how old it is, and marks anything out of date.</dd>
-    <dt><code>ouse-cli tui</code></dt><dd>Opens the live dashboard. Press <kbd>←</kbd> <kbd>→</kbd> to pick a gauge, <kbd>t</kbd> to switch between 24 hours, 72 hours and 7 days, <kbd>r</kbd> to refresh and <kbd>q</kbd> to quit.</dd>
-    <dt><code>ouse-cli watch</code></dt><dd>Keeps checking every 15 minutes and prints an alert when one is due. Leave it running in a spare window.</dd>
-    <dt><code>ouse-cli digest</code></dt><dd>Shows how each level has changed over 1, 3 and 6 hours, plus rainfall totals, from saved readings.</dd>
-    <dt><code>ouse-cli ingest --once</code></dt><dd>Saves new readings and exits, which suits a scheduled job. Add <code>--backfill 672</code> to fetch the last four weeks.</dd>
-    <dt><code>ouse-cli alert-check</code></dt><dd>Prints any new alerts from saved readings, and nothing if there are none.</dd>
+    <dt><code>ramp status</code></dt><dd>Fetches the latest reading for every gauge, says how old it is, and marks anything out of date.</dd>
+    <dt><code>ramp tui</code></dt><dd>Opens the live dashboard. Press <kbd>←</kbd> <kbd>→</kbd> to pick a gauge, <kbd>t</kbd> to switch between 24 hours, 72 hours and 7 days, <kbd>r</kbd> to refresh and <kbd>q</kbd> to quit.</dd>
+    <dt><code>ramp watch</code></dt><dd>Keeps checking every 15 minutes and prints an alert when one is due. Leave it running in a spare window.</dd>
+    <dt><code>ramp digest</code></dt><dd>Shows how each level has changed over 1, 3 and 6 hours, plus rainfall totals, from saved readings.</dd>
+    <dt><code>ramp ingest --once</code></dt><dd>Saves new readings and exits, which suits a scheduled job. Add <code>--backfill 672</code> to fetch the last four weeks.</dd>
+    <dt><code>ramp alert-check</code></dt><dd>Prints any new alerts from saved readings, and nothing if there are none.</dd>
   </dl>
   <p class="after">In the folder you downloaded to, start each command with <code>./</code> on macOS and Linux, or <code>.\</code> on Windows. Add <code>--json</code> to <code>status</code>, <code>digest</code>, <code>watch</code> or <code>alert-check</code> to feed another program.</p>
 </div></section>
@@ -244,7 +244,7 @@ tar -xf ouse-cli-windows-x64.zip
       <li><b>Marsh</b>Beddingham pumping station</li>
       <li><b>Rain</b>Barcombe, Ringmer</li>
     </ul>
-    <p>To choose your own gauges, edit a copy of the <a href="stations.toml" download>gauge list</a> and run <code>ouse-cli --config stations.toml status</code>. The Environment Agency lists <a href="https://environment.data.gov.uk/flood-monitoring/id/stations?lat=50.9&amp;long=0.05&amp;dist=10">the gauges nearby</a>.</p>
+    <p>To choose your own gauges, edit a copy of the <a href="stations.toml" download>gauge list</a> and run <code>ramp <span style="white-space:nowrap">--config</span> stations.toml status</code>. The Environment Agency lists <a href="https://environment.data.gov.uk/flood-monitoring/id/stations?lat=50.9&amp;long=0.05&amp;dist=10">the gauges nearby</a>.</p>
   </div>
   <div id="alerts">
     <h2>Alerts that don’t repeat themselves</h2>

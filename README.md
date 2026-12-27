@@ -17,7 +17,7 @@ water is rising.
 ## Desktop app
 
 - **Windows:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-windows-x64.zip), extract it and
-  double-click `RAMP.exe`.
+  double-click `RAMP-desktop.exe`.
 - **macOS:** [download the app](https://odenness.github.io/RAMP-website/downloads/RAMP-desktop-macos-universal.dmg), open the DMG and drag
   RAMP to Applications.
 
@@ -31,26 +31,26 @@ The app is not signed, so Windows or macOS may block it the first time. The
 **macOS**, in Terminal:
 
 ```sh
-curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-macos-universal.tar.gz | tar -xz
-./ouse-cli status
+curl -fL https://odenness.github.io/RAMP-website/downloads/ramp-macos-universal.tar.gz | tar -xz
+./ramp status
 ```
 
 **Windows**, in PowerShell:
 
 ```powershell
-curl.exe -fLO https://odenness.github.io/RAMP-website/downloads/ouse-cli-windows-x64.zip
-tar -xf ouse-cli-windows-x64.zip
-.\ouse-cli status
+curl.exe -fLO https://odenness.github.io/RAMP-website/downloads/ramp-windows-x64.zip
+tar -xf ramp-windows-x64.zip
+.\ramp status
 ```
 
 **Linux**:
 
 ```sh
-curl -fL https://odenness.github.io/RAMP-website/downloads/ouse-cli-linux-x64.tar.gz | tar -xz
-./ouse-cli status
+curl -fL https://odenness.github.io/RAMP-website/downloads/ramp-linux-x64.tar.gz | tar -xz
+./ramp status
 ```
 
-Then try `ouse-cli tui` for the live dashboard. The [website](https://odenness.github.io/RAMP-website/#commands)
+Then try `ramp tui` for the live dashboard. The [website](https://odenness.github.io/RAMP-website/#commands)
 explains every command.
 
 ## Not a flood warning service
@@ -61,7 +61,7 @@ or call Floodline on 0345 988 1188.
 ## About this repository
 
 It holds the website, in `site/`, and the public downloads, in
-`site/downloads/` (version 0.2.1). Changes to `site/` on `main` go
+`site/downloads/` (version 0.3.0). Changes to `site/` on `main` go
 live by themselves.
 
 Uses Environment Agency flood and river level data from the real-time data API (Beta), under the
